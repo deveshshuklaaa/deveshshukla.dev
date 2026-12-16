@@ -116,7 +116,7 @@ export default function Navbar({
               rel="noreferrer"
               title="Download Résumé PDF"
             >
-              Résumé <span aria-hidden="true">&nearr;</span>
+              Résumé <span aria-hidden="true">↗</span>
             </a>
 
             <button
@@ -193,7 +193,7 @@ export default function Navbar({
                 rel="noreferrer"
                 className="mobile-action-resume"
               >
-                Download Résumé (PDF) &nearr;
+                Download Résumé (PDF) ↗
               </a>
             </div>
           </nav>

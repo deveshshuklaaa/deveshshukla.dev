@@ -81,3 +81,4 @@ The interface adopts a futuristic engineering mission-control aesthetic balanced
    - Real-time cached public repository metadata, commit recency, and verified repo links.
 7. **Portfolio Assistant ("ASK DEVESH"):**
    - Grounded local knowledge base providing instant answers with zero exposed cloud API keys.
+

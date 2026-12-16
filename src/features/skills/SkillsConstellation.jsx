@@ -55,7 +55,7 @@ export default function SkillsConstellation({ onSelectProject }) {
               className="leetcode-link-btn"
             >
               <span>Practice Consistently &bull; LeetCode Profile</span>
-              <span className="arrow" aria-hidden="true">&nearr;</span>
+              <span className="arrow" aria-hidden="true">↗</span>
             </a>
           </div>
         </div>

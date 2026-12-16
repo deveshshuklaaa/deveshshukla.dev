@@ -40,10 +40,10 @@ export default function Footer({ onOpenCommandPalette }) {
           <div className="footer-col">
             <span className="col-label">EXTERNAL CHANNELS</span>
             <ul className="footer-links-list">
-              <li><a href={personalInfo.github} target="_blank" rel="noreferrer">GitHub &nearr;</a></li>
-              <li><a href={personalInfo.linkedin} target="_blank" rel="noreferrer">LinkedIn &nearr;</a></li>
-              <li><a href={personalInfo.leetcode} target="_blank" rel="noreferrer">LeetCode &nearr;</a></li>
-              <li><a href={personalInfo.resumeUrl} target="_blank" rel="noreferrer">Résumé PDF &nearr;</a></li>
+              <li><a href={personalInfo.github} target="_blank" rel="noreferrer">GitHub ↗</a></li>
+              <li><a href={personalInfo.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a></li>
+              <li><a href={personalInfo.leetcode} target="_blank" rel="noreferrer">LeetCode ↗</a></li>
+              <li><a href={personalInfo.resumeUrl} target="_blank" rel="noreferrer">Résumé PDF ↗</a></li>
             </ul>
           </div>
         </div>

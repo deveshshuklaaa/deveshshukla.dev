@@ -36,7 +36,7 @@ export default function Contact() {
               className="email-action-link"
             >
               {personalInfo.email}
-              <span className="email-arrow" aria-hidden="true">&nearr;</span>
+              <span className="email-arrow" aria-hidden="true">↗</span>
             </a>
 
             <button
@@ -58,7 +58,7 @@ export default function Contact() {
             >
               <span className="social-type">PDF DOCUMENT</span>
               <strong className="social-label">Download Résumé</strong>
-              <span className="social-hint">Verified credentials &nearr;</span>
+              <span className="social-hint">Verified credentials ↗</span>
             </a>
 
             <a
@@ -69,7 +69,7 @@ export default function Contact() {
             >
               <span className="social-type">CODEBASE REPOSITORIES</span>
               <strong className="social-label">GitHub Profile</strong>
-              <span className="social-hint">@deveshshuklaaa &nearr;</span>
+              <span className="social-hint">@deveshshuklaaa ↗</span>
             </a>
 
             <a
@@ -80,7 +80,7 @@ export default function Contact() {
             >
               <span className="social-type">PROFESSIONAL NETWORK</span>
               <strong className="social-label">LinkedIn Profile</strong>
-              <span className="social-hint">Connect with Devesh &nearr;</span>
+              <span className="social-hint">Connect with Devesh ↗</span>
             </a>
 
             <a
@@ -91,7 +91,7 @@ export default function Contact() {
             >
               <span className="social-type">ALGORITHMIC PROVING GROUND</span>
               <strong className="social-label">LeetCode Profile</strong>
-              <span className="social-hint">Practice submissions &nearr;</span>
+              <span className="social-hint">Practice submissions ↗</span>
             </a>
           </div>
 

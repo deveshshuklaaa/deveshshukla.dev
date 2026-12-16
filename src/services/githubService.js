@@ -8,12 +8,9 @@ const REPOSITORIES = [
     repo: 'CyberLabX',
     title: 'CyberLabX',
     description: 'Browser-Based Virtual Cybersecurity Laboratory with dynamic container lifecycle provisioning via dockerode.',
-    primaryLanguage: 'JavaScript',
-    stars: 2,
-    forks: 0,
+    primaryLanguage: 'TypeScript',
     role: 'Lead Architect / Author',
-    repoUrl: 'https://github.com/deveshshuklaaa/CyberLabX',
-    fallbackUpdated: '2025-10-18T14:30:00Z'
+    repoUrl: 'https://github.com/deveshshuklaaa/CyberLabX'
   },
   {
     key: 'stockbill',
@@ -22,11 +19,8 @@ const REPOSITORIES = [
     title: 'StockBill',
     description: 'Inventory Management and Billing System with Django REST Framework, PostgreSQL ACID transactions, and React.',
     primaryLanguage: 'Python',
-    stars: 1,
-    forks: 0,
     role: 'Lead Architect / Author',
-    repoUrl: 'https://github.com/deveshshuklaaa/StockBill',
-    fallbackUpdated: '2025-09-12T11:20:00Z'
+    repoUrl: 'https://github.com/deveshshuklaaa/StockBill'
   },
   {
     key: 'hemophysio',
@@ -35,11 +29,8 @@ const REPOSITORIES = [
     title: 'HemoPhysio',
     description: 'Haemophilia Exercise Analysis and Assisted Physiotherapy Evaluation using 34 kinematic features and PyTorch LSTMs.',
     primaryLanguage: 'Python',
-    stars: 3,
-    forks: 1,
     role: 'ML & Kinematic Pipeline Co-Author',
-    repoUrl: 'https://github.com/dhruvsharma06-web/Haemophilia',
-    fallbackUpdated: '2025-11-04T18:45:00Z'
+    repoUrl: 'https://github.com/dhruvsharma06-web/Haemophilia'
   },
   {
     key: 'smartspray',
@@ -48,32 +39,29 @@ const REPOSITORIES = [
     title: 'SmartSpray',
     description: 'AI-Powered Intelligent Pesticide Sprinkling System with YOLO detection, FastAPI bridge, and ESP32 pump control.',
     primaryLanguage: 'Python',
-    stars: 2,
-    forks: 0,
     role: 'Vision & Microcontroller Control Co-Author',
-    repoUrl: 'https://github.com/dhruvsharma06-web/smart_spray_ai',
-    fallbackUpdated: '2025-10-25T09:15:00Z'
+    repoUrl: 'https://github.com/dhruvsharma06-web/smart_spray_ai'
   },
   {
     key: 'portfolio',
     owner: 'deveshshuklaaa',
-    repo: 'deveshshukla-portfolio',
+    repo: 'deveshshukla.dev',
     title: 'Engineering Mission Control',
     description: 'Cinematic portfolio, interactive engineering laboratory, and verifiable proof of work built with React & Vite.',
     primaryLanguage: 'JavaScript',
-    stars: 2,
-    forks: 0,
     role: 'Author',
-    repoUrl: 'https://github.com/deveshshuklaaa/deveshshukla-portfolio',
-    fallbackUpdated: '2026-11-07T00:00:00Z'
+    repoUrl: 'https://github.com/deveshshuklaaa/deveshshukla.dev'
   }
 ]
 
-const CACHE_KEY = 'mc_github_repo_cache_v1'
+const CACHE_KEY = 'mc_github_repo_cache_v2'
 const CACHE_TTL_MS = 60 * 60 * 1000 // 1 hour
 
+// Stars, forks and dates are shown only when they come live from the GitHub API.
+// Offline records carry no numbers, so nothing on the page is invented.
+const offlineRecord = (item) => ({ ...item, live: false, stars: null, forks: null, lastUpdated: null })
+
 export async function fetchGitHubRepositories() {
-  // Check sessionStorage cache first
   try {
     const cached = sessionStorage.getItem(CACHE_KEY)
     if (cached) {
@@ -86,55 +74,38 @@ export async function fetchGitHubRepositories() {
     console.warn('Session storage inaccessible, proceeding with live fetch', err)
   }
 
-  // Attempt public fetch
-  try {
-    const promises = REPOSITORIES.map(async (item) => {
+  const results = await Promise.all(
+    REPOSITORIES.map(async (item) => {
       try {
         const response = await fetch(`https://api.github.com/repos/${item.owner}/${item.repo}`, {
           headers: { Accept: 'application/vnd.github.v3+json' }
         })
-        if (!response.ok) {
-          throw new Error(`GitHub API returned ${response.status}`)
-        }
+        if (!response.ok) throw new Error(`GitHub API returned ${response.status}`)
         const data = await response.json()
         return {
           ...item,
-          stars: data.stargazers_count ?? item.stars,
-          forks: data.forks_count ?? item.forks,
-          lastUpdated: data.pushed_at || data.updated_at || item.fallbackUpdated,
-          openIssues: data.open_issues_count ?? 0,
-          verified: true
+          live: true,
+          stars: data.stargazers_count ?? null,
+          forks: data.forks_count ?? null,
+          lastUpdated: data.pushed_at || data.updated_at || null
         }
       } catch {
-        return {
-          ...item,
-          lastUpdated: item.fallbackUpdated,
-          verified: true,
-          offlineFallback: true
-        }
+        return offlineRecord(item)
       }
     })
+  )
 
-    const results = await Promise.all(promises)
+  const liveCount = results.filter((r) => r.live).length
+  const source = liveCount === results.length ? 'network' : liveCount === 0 ? 'offline' : 'partial'
 
+  // Cache only complete live results, so a rate-limited visit retries next time.
+  if (source === 'network') {
     try {
-      sessionStorage.setItem(CACHE_KEY, JSON.stringify({
-        timestamp: Date.now(),
-        repos: results
-      }))
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), repos: results }))
     } catch {
       // quota or private browsing
     }
-
-    return { data: results, source: 'network', lastFetched: Date.now() }
-  } catch {
-    // Return verified fallback data
-    const fallbacks = REPOSITORIES.map(r => ({
-      ...r,
-      lastUpdated: r.fallbackUpdated,
-      verified: true,
-      offlineFallback: true
-    }))
-    return { data: fallbacks, source: 'verified-fallback', lastFetched: Date.now() }
   }
+
+  return { data: results, source, lastFetched: Date.now() }
 }

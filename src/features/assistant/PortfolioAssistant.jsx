@@ -82,7 +82,7 @@ export default function PortfolioAssistant({ onNavigate }) {
       >
         <span className="pulse-dot-green" aria-hidden="true" />
         <span className="assistant-hud-label">
-          {isOpen ? 'Close Assistant &times;' : 'ASK DEVESH'}
+          {isOpen ? 'Close Assistant ×' : 'ASK DEVESH'}
         </span>
         <span className="assistant-hotkey-badge">[?]</span>
       </button>

@@ -70,3 +70,4 @@ export const assistantKnowledgeBase = [
     action: { label: 'Read Engineering Decision on LOSO', targetId: 'decisions', decisionId: 'hemophysio-loso-validation' }
   }
 ]
+

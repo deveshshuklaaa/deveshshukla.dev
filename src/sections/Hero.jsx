@@ -64,16 +64,16 @@ export default function Hero({ onOpenRecruiterModal, onOpenCommandPalette, onNav
 
           <div className="hero-links-strip">
             <a href={personalInfo.resumeUrl} target="_blank" rel="noreferrer" className="meta-link">
-              Résumé (PDF) &nearr;
+              Résumé (PDF) ↗
             </a>
             <a href={personalInfo.github} target="_blank" rel="noreferrer" className="meta-link">
-              GitHub &nearr;
+              GitHub ↗
             </a>
             <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="meta-link">
-              LinkedIn &nearr;
+              LinkedIn ↗
             </a>
             <a href={personalInfo.leetcode} target="_blank" rel="noreferrer" className="meta-link">
-              LeetCode &nearr;
+              LeetCode ↗
             </a>
           </div>
         </div>
@@ -127,7 +127,7 @@ export default function Hero({ onOpenRecruiterModal, onOpenCommandPalette, onNav
                       className="repo-icon-link"
                       aria-label={`${proj.title} GitHub repository`}
                     >
-                      GitHub &nearr;
+                      GitHub ↗
                     </a>
                   </div>
                 </article>

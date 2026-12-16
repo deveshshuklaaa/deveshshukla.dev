@@ -9,10 +9,12 @@ export default function CyberLabXSim() {
     { type: 'system', text: 'State: IDLE. Launch an ephemeral lab container below to begin.' }
   ])
   const [inputVal, setInputVal] = useState('')
-  const terminalEndRef = useRef(null)
+  const terminalBodyRef = useRef(null)
 
+  // Scroll only the terminal pane, never the page (scrollIntoView would move the whole document on load).
   useEffect(() => {
-    terminalEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+    const body = terminalBodyRef.current
+    if (body) body.scrollTop = body.scrollHeight
   }, [terminalHistory])
 
   const launchLab = () => {
@@ -118,7 +120,7 @@ export default function CyberLabXSim() {
               disabled={labState === 'REQUESTED' || labState === 'PROVISIONING'}
               onClick={launchLab}
             >
-              {labState === 'PROVISIONING' ? 'Provisioning...' : 'Launch Ephemeral Lab &rarr;'}
+              {labState === 'PROVISIONING' ? 'Provisioning...' : 'Launch Ephemeral Lab →'}
             </button>
           )}
         </div>
@@ -175,13 +177,12 @@ export default function CyberLabXSim() {
           <span className="terminal-secure-tag">SANDBOXED PT-TERMINAL</span>
         </div>
 
-        <div className="terminal-body" tabIndex={0} aria-live="polite">
+        <div ref={terminalBodyRef} className="terminal-body" tabIndex={0} aria-live="polite">
           {terminalHistory.map((item, index) => (
             <div key={index} className={`terminal-line ${item.type}`}>
               {item.text}
             </div>
           ))}
-          <div ref={terminalEndRef} />
         </div>
 
         <form
@@ -213,3 +214,4 @@ export default function CyberLabXSim() {
     </div>
   )
 }
+

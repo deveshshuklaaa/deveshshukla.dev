@@ -198,7 +198,7 @@ export default function StockBillSim() {
                 onClick={processTransaction}
                 disabled={processing}
               >
-                {processing ? 'Executing DB Transaction...' : 'COMMIT ATOMIC TRANSACTION &rarr;'}
+                {processing ? 'Executing DB Transaction...' : 'COMMIT ATOMIC TRANSACTION →'}
               </button>
             </div>
           )}

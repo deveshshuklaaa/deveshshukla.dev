@@ -87,9 +87,9 @@ export default function RecruiterModal({ isOpen, onClose }) {
             <div className="recruiter-contact-box">
               <span className="meta-label">DIRECT CONTACT &amp; PROFILES</span>
               <a href={`mailto:${personalInfo.email}`} className="recruiter-link">{personalInfo.email}</a>
-              <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="recruiter-link">LinkedIn Profile &nearr;</a>
-              <a href={personalInfo.github} target="_blank" rel="noreferrer" className="recruiter-link">GitHub (deveshshuklaaa) &nearr;</a>
-              <a href={personalInfo.leetcode} target="_blank" rel="noreferrer" className="recruiter-link">LeetCode Algorithms &nearr;</a>
+              <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="recruiter-link">LinkedIn Profile ↗</a>
+              <a href={personalInfo.github} target="_blank" rel="noreferrer" className="recruiter-link">GitHub (deveshshuklaaa) ↗</a>
+              <a href={personalInfo.leetcode} target="_blank" rel="noreferrer" className="recruiter-link">LeetCode Algorithms ↗</a>
             </div>
           </section>
 
@@ -156,3 +156,4 @@ export default function RecruiterModal({ isOpen, onClose }) {
     </div>
   )
 }
+

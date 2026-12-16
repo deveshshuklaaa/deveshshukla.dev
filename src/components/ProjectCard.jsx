@@ -102,7 +102,7 @@ export default function ProjectCard({
                 rel="noreferrer"
                 className="card-action-btn primary"
               >
-                GitHub Source &nearr;
+                GitHub Source ↗
               </a>
               {onOpenArchitecture && (
                 <button
