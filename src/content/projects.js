@@ -147,7 +147,7 @@ export const projects = [
     team: false,
     stack: ['Django REST Framework', 'PostgreSQL', 'React', 'Vite', 'Docker'],
     repoUrl: 'https://github.com/deveshshuklaaa/StockBill',
-    demoUrl: 'https://app.stockbill.app',
+    demoUrl: 'https://demo.stockbill.app',
     demoLogin: { username: 'demo', password: 'Demo@2026', note: 'staff role, sample data' },
     status: 'Deployed: V1 built for one distributor, with a public demo account',
     result: {
@@ -164,7 +164,7 @@ export const projects = [
         'Built it alone: all 138 commits in the repository are mine.',
         'The schema, the transactional billing services and the database triggers that make posted records immutable.',
         'The React frontend, the mobile PWA screens and the analytics module.',
-        'The production Docker stack (Django, PostgreSQL, nginx and a Cloudflare Tunnel) that serves app.stockbill.app.',
+        'The production Docker stack (Django, PostgreSQL, nginx and a Cloudflare Tunnel) behind the hosted copies.',
       ],
       flow: [
         { label: 'React app', detail: 'Counter staff search products, enter quantities and post invoices, on desktop or phone.' },
@@ -207,7 +207,7 @@ export const projects = [
         },
       ],
       results: [
-        'Deployed at app.stockbill.app, with a public demo account on fictional data.',
+        'A public demo runs at demo.stockbill.app on fictional data.',
         'Backend test suites cover billing, GST numbering, credit notes, amendments, exports and analytics.',
         'Invoice posting, stock and ledger updates happen in a single locked transaction.',
       ],

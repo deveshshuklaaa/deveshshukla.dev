@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 const DIST = fileURLToPath(new URL('../dist', import.meta.url))
 const TEXT_EXT = new Set(['.html', '.js', '.mjs', '.css', '.json', '.webmanifest', '.txt'])
 const ALLOWED_HOSTS = new Set([
-  'app.stockbill.app', // StockBill live demo (projects.js demoUrl)
+  'demo.stockbill.app', // StockBill live demo (projects.js demoUrl)
   'api.github.com',
   'github.com',
   'www.linkedin.com',
