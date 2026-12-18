@@ -65,8 +65,8 @@ export default function CaseStudy({ slug }) {
         {project.demoUrl && (
           <div className={styles.demo}>
             <DemoLink project={project} />
-            {project.demoLogin && (
-              <p className={styles.demoNote}>Shared demo account. Please don't change its data.</p>
+            {project.demoLogins?.length > 0 && (
+              <p className={styles.demoNote}>Shared demo accounts on sample data. Please leave them usable for the next visitor.</p>
             )}
           </div>
         )}

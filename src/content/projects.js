@@ -24,7 +24,7 @@
  * @property {string[]} stack
  * @property {string} repoUrl
  * @property {string | null} demoUrl  Live deployment, if one exists.
- * @property {{ username: string, password: string, note: string } | null} demoLogin  Public demo account for demoUrl.
+ * @property {{ label: string, username: string, password: string }[]} demoLogins  Public demo accounts for demoUrl (empty when none).
  * @property {string} status
  * @property {{ headline: string, qualification: string } | null} result
  * @property {{
@@ -58,7 +58,7 @@ export const projects = [
     stack: ['Python', 'scikit-learn', 'MediaPipe', 'PyTorch', 'NumPy', 'OpenCV'],
     repoUrl: 'https://github.com/dhruvsharma06-web/Haemophilia',
     demoUrl: null,
-    demoLogin: null,
+    demoLogins: [],
     status: 'Research prototype',
     result: {
       headline: '86.62% balanced accuracy (88.21% accuracy) on 280 human-reviewed repetitions, with no video in both training and test.',
@@ -148,12 +148,15 @@ export const projects = [
     stack: ['Django REST Framework', 'PostgreSQL', 'React', 'Vite', 'Docker'],
     repoUrl: 'https://github.com/deveshshuklaaa/StockBill',
     demoUrl: 'https://demo.stockbill.app',
-    demoLogin: { username: 'demo', password: 'Demo@2026', note: 'staff role, sample data' },
-    status: 'Deployed: V1 built for one distributor, with a public demo account',
+    demoLogins: [
+      { label: 'Admin (full version)', username: 'admin', password: 'Dd-Q5xbuJL9jiDzPK' },
+      { label: 'Staff', username: 'demo', password: 'Demo-6EAtIE' },
+    ],
+    status: 'Deployed: V1 built for one distributor, with public demo accounts',
     result: {
       headline: 'Every balance-changing operation runs in one transaction, locks the stock row and writes a ledger entry.',
       qualification:
-        'Posted records are protected by PostgreSQL triggers. The demo account is a staff user on fictional sample data; admin-only reports are hidden from it.',
+        'Posted records are protected by PostgreSQL triggers. The public demo runs on fictional sample data, with an admin and a staff account.',
     },
     caseStudy: {
       problem:
@@ -213,7 +216,7 @@ export const projects = [
       ],
       caveats: [
         'V1 does not do e-invoicing (IRN), e-way bills, reverse charge or barcode scanning.',
-        'The demo account is a staff user, so admin-only pages (profit and loss, reversals, cancellations) are hidden from it.',
+        'The demo has two accounts: admin sees everything, including profit and loss, reversals and cancellations; staff sees the billing counter view.',
         'The tile on this site simulates two checkouts in the browser; it does not call the backend.',
       ],
     },
@@ -236,7 +239,7 @@ export const projects = [
     stack: ['Python', 'FastAPI', 'YOLO', 'PyTorch', 'Flutter', 'ESP32', 'SQLite'],
     repoUrl: 'https://github.com/deveshshuklaaa/SmartSpray',
     demoUrl: null,
-    demoLogin: null,
+    demoLogins: [],
     status: 'Hardware and software prototype',
     result: {
       headline: 'Camera to pump pipeline with three control modes, an emergency stop and a firmware cap of 3000 ms per spray pulse.',
@@ -322,7 +325,7 @@ export const projects = [
     stack: ['TypeScript', 'Express', 'dockerode', 'React', 'MongoDB', 'Docker', 'Socket.IO'],
     repoUrl: 'https://github.com/deveshshuklaaa/CyberLabX',
     demoUrl: null,
-    demoLogin: null,
+    demoLogins: [],
     status: 'Academic project, Nmap lab verified end to end on local Docker',
     result: {
       headline: 'Each lab session gets its own Kali container and target on an internal network, capped at 0.5 vCPU and 512 MB, removed when it ends.',
@@ -399,7 +402,7 @@ export const projects = [
     stack: ['Node.js', 'Python', 'Firebase', 'Flutter', 'ESP32'],
     repoUrl: 'https://github.com/deveshshuklaaa/pura-air-platform',
     demoUrl: null,
-    demoLogin: null,
+    demoLogins: [],
     status: 'v1.1-integrated: works end to end on the real unit, not a finished product',
     result: {
       headline: 'In SMART mode the real fan followed the service\'s decision within about 5 s, with 99.8% agreement over a test run.',
@@ -479,7 +482,7 @@ export const projects = [
     stack: ['FastAPI', 'PostgreSQL', 'React', 'Vite', 'Docker'],
     repoUrl: 'https://github.com/deveshshuklaaa/reserve-juggler',
     demoUrl: null,
-    demoLogin: null,
+    demoLogins: [],
     status: 'Hackathon prototype (HackForge 2026, 24 hours)',
     result: null,
     caseStudy: {
@@ -539,7 +542,7 @@ export const projects = [
     stack: ['Java', 'JSP', 'Servlets', 'JDBC', 'MySQL', 'Maven'],
     repoUrl: 'https://github.com/deveshshuklaaa/SkillConnect',
     demoUrl: null,
-    demoLogin: null,
+    demoLogins: [],
     status: 'Academic team project (2025), not currently deployed',
     result: null,
     caseStudy: {
