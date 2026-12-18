@@ -158,7 +158,7 @@ export default function PoseTile({ project }) {
           <span className={styles.chip}>{live ? 'LIVE' : 'DEMO MOTION'}</span>
         </div>
 
-        <h2 className={styles.title}>Video → pose landmarks → joint angles → LSTM</h2>
+        <h2 className={styles.title}>Video → pose landmarks → joint angles → form check</h2>
 
         <div className={styles.body}>
           <div className={styles.stage}>

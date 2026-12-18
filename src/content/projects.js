@@ -1,7 +1,7 @@
 /**
  * Project content for the home tiles, the case-study pages and the resume.
  * Plain data only: no React, no DOM. Copied from the old src/data files and the repo READMEs.
- * Strings that contain 'TODO-CONFIRM:' wait for an answer from Devesh.
+ * Every figure here is taken from the project's own repository.
  *
  * @typedef {Object} Decision
  * @property {string} title
@@ -44,78 +44,85 @@ export const projects = [
     featured: true,
     year: '2026',
     resumeBullets: [
-      'Built a pipeline turning video into 33 pose landmarks and 34 joint-angle and velocity features.',
-      'Trained a PyTorch LSTM on sliding windows of those features to model each elbow-flexion repetition.',
-      'Evaluated with Leave-One-Subject-Out on 195 verified repetitions: ~78.97% accuracy, 77.42% balanced.',
+      'Built a 280-repetition, human-reviewed elbow-flexion dataset from 29 videos with 34 kinematic features.',
+      'Benchmarked LSTMs, rule-based and classical models under grouped validation; chose an RBF SVM.',
+      'Reached 86.62% balanced accuracy in source-grouped 5-fold CV and 84.26% leave-one-video-out.',
     ],
     title: 'HemoPhysio',
-    label: 'COMPUTER VISION + TEMPORAL ML',
-    oneLiner: 'Video to pose landmarks to joint angles to an LSTM that scores elbow-flexion repetitions.',
-    role: 'Co-author: ML and kinematic-feature pipeline',
+    label: 'COMPUTER VISION + ML',
+    oneLiner: 'Scores assisted elbow-flexion repetitions from ordinary video, using pose landmarks and an SVM.',
+    role: 'Built the assisted elbow-flexion model',
     team: true,
-    stack: ['Python', 'PyTorch', 'LSTM', 'OpenCV', 'MediaPipe', 'NumPy', 'scikit-learn'],
+    stack: ['Python', 'scikit-learn', 'MediaPipe', 'PyTorch', 'NumPy', 'OpenCV'],
     repoUrl: 'https://github.com/dhruvsharma06-web/Haemophilia',
     status: 'Research prototype',
     result: {
-      headline: 'Leave-One-Subject-Out on 195 verified repetitions: ~78.97% accuracy, 77.42% balanced accuracy.',
+      headline: '86.62% balanced accuracy (88.21% accuracy) on 280 human-reviewed repetitions, with no video in both training and test.',
       qualification:
-        'Result on the study cohort with the full 34-feature model. Research prototype, not a medical diagnostic claim and no clinical validation.',
+        'Source-grouped 5-fold cross-validation; 84.26% when each of the 29 videos is held out in turn. Research prototype, not a medical device, no clinical validation.',
     },
     caseStudy: {
       problem:
-        'People with haemophilia who do guided physiotherapy need an objective measure of joint movement, here assisted elbow flexion. A clinician judging by eye is subjective, and wearable goniometers can be intrusive or unavailable.',
+        'People with haemophilia who do guided physiotherapy need an objective check of how each exercise is performed, here assisted elbow flexion. A clinician judging by eye is subjective, and wearable sensors can be intrusive or unavailable.',
       built:
-        'A pipeline that extracts pose landmarks from ordinary video, computes 34 biomechanical features (joint angles, angular velocities, accelerations, trajectories) and models how each repetition unfolds over time with a PyTorch LSTM.',
+        'A model that decides whether an assisted elbow-flexion repetition was done correctly, from ordinary video. Pose landmarks are summarised into 34 kinematic features per repetition (elbow angles and range of motion, speeds, elbow flare, left-right asymmetry, torso lean, phase timing), and a class-balanced RBF support vector machine scores them. A causal segmenter splits a live webcam stream into repetitions.',
       myPart: [
-        'The machine-learning pipeline: pose landmarks to the 34 kinematic features.',
-        'The temporal model over sliding repetition windows.',
-        'The subject-aware evaluation (Leave-One-Subject-Out).',
+        'Built the dataset: 280 human-reviewed repetitions from 29 videos, after checking folder labels against per-repetition review.',
+        'Designed the 34 kinematic features and the scoring pipeline (imputation, scaling, RBF SVM).',
+        'Ran the evaluation: subject- and video-grouped validation, LSTM and rule baselines, and a 509-configuration sweep checked with nested cross-validation.',
       ],
       flow: [
-        { label: 'Video input', detail: 'A single ordinary camera records the patient doing assisted elbow flexion. No depth camera or wearable.' },
-        { label: 'Pose landmarks', detail: 'MediaPipe pose extracts 33 body landmarks per frame, with visibility confidences.' },
-        { label: 'Kinematic features', detail: '34 features per frame: joint flexion angles, angular velocities, accelerations and trajectory curvature.' },
-        { label: 'Sliding windows', detail: 'Feature vectors are grouped into windows that cover a repetition.' },
-        { label: 'LSTM', detail: 'A PyTorch LSTM reads each window to capture cadence, velocity changes and range of motion over time.' },
-        { label: 'Evaluation', detail: 'Leave-One-Subject-Out scoring on unseen participants gives repetition scores and range-of-motion metrics.' },
+        { label: 'Video input', detail: 'An ordinary camera records the patient doing assisted elbow flexion. No depth camera or wearable.' },
+        { label: 'Pose landmarks', detail: 'MediaPipe pose gives 3D world landmarks for every frame.' },
+        { label: 'Repetition segmentation', detail: 'A causal cycle segmenter finds where each repetition starts and ends in a continuous stream.' },
+        { label: 'Kinematic features', detail: '34 numbers per repetition: elbow angles and range of motion, speeds, flare, asymmetry, torso lean and phase timing.' },
+        { label: 'Classifier', detail: 'Mean imputation, standard scaling and an RBF SVM with balanced class weights label the repetition correct or incorrect.' },
       ],
       decisions: [
         {
-          title: 'A temporal model instead of a single-frame classifier',
+          title: 'An SVM on per-repetition features instead of an LSTM',
           problem:
-            'A single frame shows where the joints are at one instant. It cannot show speed, cadence, slowing down or tremor across a repetition.',
+            'With only a few people recorded, a sequence model can memorise each person instead of learning what a wrong repetition looks like.',
           options: [
-            { name: 'Single-frame classifier (SVM or dense network)', verdict: 'Fast, but blind to cadence and velocity reversals, so it cannot spot an incomplete repetition.' },
-            { name: 'ST-GCN (spatio-temporal graph network)', verdict: 'Richer structure, but heavier to run and more likely to overfit a small cohort.' },
-            // TODO-CONFIRM: plain LSTM or bidirectional? (old decisions.js said bidirectional; everything else says LSTM)
-            { name: 'Sliding-window LSTM on kinematic features', verdict: 'Chosen. Keeps time context and stays light enough for real-time feedback.' },
+            { name: 'LSTM over frame windows', verdict: 'Built and tested two versions. Leave-one-subject-out on 195 repetitions gave 77.42% balanced accuracy at best, below a simple rule set.' },
+            { name: 'Hand-tuned biomechanical rules', verdict: 'Transparent and reached 85.24% balanced accuracy across subjects, but every threshold is set by hand.' },
+            { name: 'RBF SVM on 34 per-repetition features', verdict: 'Chosen. 86.62% balanced accuracy on the larger 280-repetition dataset with video-grouped folds.' },
           ],
-          chosen: '34 hand-built kinematic features fed to a multi-layer LSTM over sliding repetition windows.',
-          tradeoff: 'Needs careful frame-rate sync and window tuning, but it captures the phases of a repetition.',
+          chosen: 'Summarise each repetition as 34 kinematic features and score it with a class-balanced RBF SVM.',
+          tradeoff: 'Gives up frame-by-frame modelling, so a separate segmenter has to find repetition boundaries in a live stream.',
         },
         {
-          title: 'Leave-One-Subject-Out validation instead of random k-fold',
+          title: 'Grouped validation instead of random k-fold',
           problem:
-            'With random splits, frames or repetitions from the same person land in both training and test sets. The model learns the person, and the score looks better than it is.',
+            'With random splits, frames from the same person land in both training and test sets. The model learns the person, and the score looks better than it is.',
           options: [
-            // TODO-CONFIRM: old copy claimed ">95%" for this option; dropped until Devesh confirms it was measured.
-            { name: 'Random frame-level k-fold', verdict: 'Scores are inflated because frames from the same person leak between training and test. Would not hold on a new patient.' },
-            { name: 'Random repetition-level k-fold', verdict: 'Better, but still leaks a person\'s limb proportions and baseline range of motion.' },
-            { name: 'Leave-One-Subject-Out (LOSO)', verdict: 'Chosen. Trains on all other subjects and tests only on the one held out.' },
+            { name: 'Random frame-level k-fold', verdict: 'Measured above 95%, because frames from the same person leak between training and test. Would not hold on a new patient.' },
+            { name: 'Leave-one-subject-out', verdict: 'Used on the first 3-person dataset. Honest, but very noisy with so few people.' },
+            { name: 'Source-grouped 5-fold and leave-one-video-out', verdict: 'Chosen for the 280-repetition dataset. No video appears in both training and test.' },
           ],
-          chosen: 'Train on N-1 subjects, test on the held-out subject, repeat for every participant.',
-          tradeoff: 'The reported number (~78.97%) is lower than a leaky benchmark, but it reflects how the model does on new people.',
+          chosen: 'StratifiedGroupKFold grouped by source video, plus leave-one-video-out across all 29 videos.',
+          tradeoff: 'The reported scores are lower than a leaky benchmark, but they reflect performance on recordings the model has never seen.',
+        },
+        {
+          title: 'Keep the baseline after a 509-configuration sweep',
+          problem: 'A wider hyperparameter search found a model that looked 1.03 points better.',
+          options: [
+            { name: 'Ship the best model from the sweep', verdict: 'Its gain disappeared once hyperparameters were chosen inside nested folds: 85.38%, 1.24 points below the baseline.' },
+            { name: 'Keep the untuned baseline', verdict: 'Chosen. It generalises better to new videos.' },
+          ],
+          chosen: 'Freeze the baseline BalancedSVM as the model the app uses.',
+          tradeoff: 'Possible small gains are left on the table in exchange for a number that holds up.',
         },
       ],
       results: [
-        '~78.97% overall accuracy and 77.42% balanced accuracy under Leave-One-Subject-Out.',
-        'Measured with the full 34-feature model on 195 manually verified repetitions.',
+        '88.21% accuracy and 86.62% balanced accuracy in source-grouped 5-fold cross-validation on 280 repetitions.',
+        '84.26% balanced accuracy and 86.07% accuracy when each of the 29 source videos is held out in turn.',
+        'On continuous webcam streams, the segmenter completed 88.2% of repetitions and end-to-end classification was 86.3% accurate.',
       ],
       caveats: [
-        'Research prototype for assisted physiotherapy evaluation. Not a medical diagnostic system.',
-        'No clinical validation is claimed.',
-        'Small cohort: the 195 repetitions come from the study participants only.',
-        'The repository is co-authored; the ML and kinematic-feature pipeline is my part.',
+        'Research prototype for assisted physiotherapy evaluation. Not a medical device, and no clinical validation is claimed.',
+        'Small dataset: 280 repetitions from 29 videos recorded in 5 sessions.',
+        'Team repository: I built the assisted elbow-flexion model; teammates built the app and the other exercises.',
       ],
     },
   },
@@ -449,14 +456,13 @@ export const projects = [
     featured: false,
     year: '2026',
     resumeBullets: [
-      'Built part of a 24-hour hackathon treasury engine that forecasts cash needs and sets a liquid reserve.',
-      'Worked in a three-workstream team across FastAPI, PostgreSQL and a React dashboard.',
+      'Built the backend and PostgreSQL layer of a 24-hour hackathon treasury engine in a team of 3.',
+      'Wrote the hourly simulation runtime and backtesting service; integrated the React frontend with the API.',
     ],
     title: 'Reserve Juggler',
     label: 'FINTECH + FORECASTING',
     oneLiner: 'Forecasts near-term cash needs and decides how much to keep liquid and how much to move to yield.',
-    // TODO-CONFIRM: which workstream (A simulation + forecasting, B database + treasury/risk, C frontend + integration)
-    role: 'Team member (team of 3)',
+    role: 'Backend, database and integration (team of 3)',
     team: true,
     stack: ['FastAPI', 'PostgreSQL', 'React', 'Vite', 'Docker'],
     repoUrl: 'https://github.com/deveshshuklaaa/reserve-juggler',
@@ -467,9 +473,10 @@ export const projects = [
         'Digital banks hold idle cash to avoid shortfalls, which loses yield. Putting too much into yield vaults risks overdraft penalties or emergency liquidation fees when transactions spike. The hackathon problem was "The Reserve Juggler: The Idle Cash Problem".',
       built:
         'An uncertainty-aware treasury decision engine. It processes a synthetic transaction stream, forecasts near-term cash drain, estimates forecast uncertainty, computes a recommended liquid reserve and decides whether to sweep cash to a yield vault, withdraw it, hold, or raise a liquidity warning.',
-      // TODO-CONFIRM: replace with Devesh's own workstream once he confirms it.
       myPart: [
-        'One of three developers on the 24-hour build, which was split into simulation and forecasting, database and treasury engine, and frontend workstreams.',
+        'Workstream B: the versioned backend contracts, PostgreSQL persistence for the four-tier treasury, and the organizer dataset import.',
+        'The hourly simulation runtime and the backtesting service, with a cutoff so each decision only sees data published before it.',
+        'Integration: connected the React frontend to the backend API and fixed the contract mismatches for the final submission.',
       ],
       flow: [
         { label: 'Transaction simulator', detail: 'Generates a synthetic transaction stream; the integrated prototype replays the organizer\'s four-tier dataset at hourly resolution.' },
