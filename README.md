@@ -1,80 +1,90 @@
-# Devesh Shukla — Engineering Mission Control
+# deveshshukla.dev
 
-> Cinematic Portfolio × Interactive Engineering Laboratory × Verifiable Proof of Work
+Personal portfolio of Devesh Shukla: a bento-grid homepage and one case-study page per project.
 
-A mission-control developer portfolio experience showcasing production-grade software systems, applied machine learning pipelines, distributed backend architectures, and embedded hardware actuation.
+Live site: [https://deveshshukla.dev](https://deveshshukla.dev)
 
-- **Production Domain:** [deveshshukla.dev](https://deveshshukla.dev)
-- **Figma Design Reference:** [Figma Design File](https://www.figma.com/design/huKE3nsyUk8P4zBRyVLBlS?node-id=4-2)
-- **Design System Specification:** [docs/design/MISSION_CONTROL_DESIGN_SYSTEM.md](docs/design/MISSION_CONTROL_DESIGN_SYSTEM.md)
-- **Editorial Archive & V4 Audit:** [docs/design/README.md](docs/design/README.md)
-- **Branch:** `design/engineering-mission-control` (Isolated from production `main`)
+## What's on the site
 
----
+- **Bento home grid.** Intro, live pose demo, featured project tiles, toolkit, experience, GitHub and contact, on one screen.
+- **Live pose demo (HemoPhysio tile).** Plays a demo arm motion by default. "Try it with your camera" starts the camera on click only. Pose tracking runs in the browser; video stays on the device. MediaPipe is self-hosted.
+- **Animated project tiles.** Small simulations for StockBill, SmartSpray and CyberLabX. They run in the page and do not call a backend.
+- **More projects.** PURA AIR, Reserve Juggler and SkillConnect as compact tiles.
+- **Case studies.** One page per project at `#/work/<slug>`: problem, what was built, my part, flow, decisions, results and caveats.
+- **Live GitHub tile.** Stars, forks and last push for the listed repositories, fetched from `api.github.com`. Falls back to a plain note when offline.
+- **Résumé.** `public/devesh-shukla-resume.pdf`, generated from the same content.
 
-## 1. Core Architectural Systems (4 Verified Projects)
+## Stack
 
-1. **HemoPhysio (`SYS-01`):**
-   Haemophilia Exercise Analysis & Assisted Physiotherapy Evaluation. Extracts 33 skeletal landmarks and 34 biomechanical kinematic features across 11 physical therapy exercises, with temporal sequence modeling using PyTorch LSTMs under strict Leave-One-Subject-Out (LOSO) cross-validation (~78.97% overall accuracy, 77.42% balanced accuracy across 195 verified repetitions).
-   *Repository:* [github.com/dhruvsharma06-web/Haemophilia](https://github.com/dhruvsharma06-web/Haemophilia)
-   *(Research prototype; not a medical diagnostic device).*
+- React 19, Vite 8, plain JavaScript (no TypeScript)
+- CSS Modules, with design tokens in `src/styles/tokens.css`
+- Fonts self-hosted through `@fontsource` (Inter, Space Grotesk, JetBrains Mono)
+- `@mediapipe/tasks-vision` for pose tracking (loaded only after the camera click)
+- vitest for tests
 
-2. **StockBill (`SYS-02`):**
-   High-Integrity FMCG Inventory Management & Billing Engine. Relational 3NF PostgreSQL schema, Django REST Framework modular backend, and React dashboard with row-level locks (`SELECT ... FOR UPDATE`) and database-level ACID transactions to eliminate inventory drift and negative stock anomalies.
-   *Repository:* [github.com/deveshshuklaaa/StockBill](https://github.com/deveshshuklaaa/StockBill)
+There is no router library and no UI library. Routing is a small hash router in `src/lib/router.js`.
 
-3. **SmartSpray (`SYS-03`):**
-   AI-Powered Intelligent Pesticide Sprinkling System. Integrates real-time YOLO weed detection with an asynchronous FastAPI command bridge and ESP32 microcontroller firmware. Features tri-modal operational logic (**AUTO**, **ASSISTED** with human confirmation, and **MANUAL**) with hardware safety watchdog cutoffs.
-   *Repository:* [github.com/dhruvsharma06-web/smart_spray_ai](https://github.com/dhruvsharma06-web/smart_spray_ai)
+## Project layout
 
-4. **CyberLabX (`SYS-04`):**
-   Browser-Based Virtual Cybersecurity Sandbox. Dynamically manages ephemeral Docker challenge containers programmatically via `dockerode` daemon socket APIs, assigning per-session isolated bridge networks and CPU/RAM quotas with in-browser terminal integration.
-   *Repository:* [github.com/deveshshuklaaa/CyberLabX](https://github.com/deveshshuklaaa/CyberLabX)
-   *(Core container lifecycle verified locally; third-party Google OAuth and Kali images remain unverified academic dependencies).*
-
----
-
-## 2. Interactive Features
-
-- **Feature 01: Interactive Architecture Explorer (`#architecture`):** Selectable SVG-based component flow diagrams for all four systems showing inputs, outputs, inter-service communications, and technical decisions.
-- **Feature 02: Interactive Engineering Laboratory (`#laboratory`):** Four safe client simulations:
-  * *CyberLabX:* Ephemeral container lifecycle (IDLE → REQUESTED → PROVISIONING → RUNNING → TERMINATING → STOPPED) with safe interactive CLI (`help`, `nmap -sV`, `cat /flag.txt`, etc.).
-  * *SmartSpray:* Tri-modal dashboard with live target bounding boxes, operator approval gating, and ESP32 watchdog cutoff telemetry.
-  * *HemoPhysio:* 11-exercise selector, 34 kinematic feature explorer, and LOSO cross-validation breakdown.
-  * *StockBill:* Synthetic FMCG product catalog, live cart, PostgreSQL ACID transaction log preview, and tax invoice generation.
-- **Feature 03: Recruiter Quick View:** Instant 1-click modal with executive summary, verified education (Somaiya IT BTech, 2028), 2-month internship, core project summaries, direct PDF download, and printable formatting (`window.print()`).
-- **Feature 04: Global Command Palette (`Ctrl+K` / `Cmd+K`):** Instant keyboard navigation to systems, simulators, decisions, external profiles, and mode switching.
-- **Feature 05: GitHub Proof of Work (`#github-proof`):** Real-time cached public GitHub repository metadata, verified code links, and rate-limit safe fallback.
-- **Feature 06: Grounded Portfolio Assistant ("ASK DEVESH"):** Local grounded Q&A intelligence answering questions strictly using verified codebase records with zero external API keys exposed.
-- **Feature 07: Engineering Decision Log (`#decisions`):** Deep write-ups covering technical problems, alternatives, chosen approaches, trade-offs, and validation rationale.
-- **Feature 08: Skills Constellation (`#skills`):** Interactive matrix mapping each technology to its verified production/prototype systems without artificial percentage bars.
-- **Feature 09: My Journey (`#journey`):** Seasons & Episodes visual timeline chronicling academic milestones and systems engineering breakthroughs.
-
----
-
-## 3. Development & Verification
-
-```bash
-# Install dependencies
-npm ci
-
-# Run development server
-npm run dev
-
-# Run ESLint validation
-npm run lint
-
-# Build production bundle
-npm run build
-
-# Preview production build locally
-npm run preview
+```
+src/content/   Site and résumé content: profile, projects, toolkit (single source of truth)
+src/lib/       Hash router, animation ticker, pose maths and camera (src/lib/pose/)
+src/components/ Shared shell: Header, Footer, Tile
+src/pages/     Home (bento grid) and CaseStudy
+src/tiles/     One component per tile (intro, pose, project demos, GitHub, contact, ...)
+src/services/  githubService.js: live GitHub stats with cache and offline fallback
+src/styles/    tokens.css (design tokens) and base.css (reset, focus, reduced motion)
+resume/        Résumé renderer (resume.html.js), print CSS, and contact.js (phone, see below)
+scripts/       build-resume.mjs, copy-mediapipe.mjs, check-dist.mjs
+public/        Static files: résumé PDF, og image, favicon, MediaPipe wasm and model
 ```
 
----
+Content lives in `src/content`. The résumé reads the same files, so a change there updates both the site and the PDF after `npm run resume`.
 
-## 4. Production Safety & Git Protocol
+## Commands
 
-- Work is isolated strictly on branch `design/engineering-mission-control`.
-- Pushes directly to `main` are prohibited.
-- Production continues to serve the verified site through GitHub Pages on `main`. Merge requires owner review and authorization.
+```bash
+npm install         # install dependencies
+npm run dev         # dev server; runs predev first
+npm test            # vitest run
+npm run lint        # eslint .
+npm run build       # production build into dist/; prebuild and postbuild run around it
+npm run preview     # serve dist/ locally
+npm run resume      # regenerate the résumé PDF (needs a browser, see below)
+```
+
+- `predev` and `prebuild` run `scripts/copy-mediapipe.mjs`, which copies the MediaPipe wasm from `node_modules` into `public/mediapipe/wasm/`. That folder is gitignored.
+- `postbuild` runs `scripts/check-dist.mjs` and fails the build if `dist/` contains an unexpected host, a Google API reference, or the phone number.
+- `npm run resume` renders `resume/build/resume.html` (gitignored) and prints it with headless Edge or Chrome. It needs Edge or Chrome installed, or the path in `RESUME_BROWSER`, for example `RESUME_BROWSER="C:\Path\to\chrome.exe" npm run resume`. It copies the PDF to `public/devesh-shukla-resume.pdf` only if the result is exactly one page. Otherwise the public PDF is left unchanged and the command exits with an error.
+
+## Editing content
+
+Projects are defined in `src/content/projects.js`. Each entry follows the `Project` typedef at the top of that file: `slug`, `number`, `featured`, `year`, `resumeBullets`, `title`, `label`, `oneLiner`, `role`, `team`, `stack`, `repoUrl`, `status`, `result` and a `caseStudy` object.
+
+To add a project:
+
+1. Add the slug to the `Project` typedef union and append an entry to `projects`.
+2. For a compact tile, set `featured: false`. `Home` renders every non-featured project in the "More projects" row automatically.
+3. For a large tile with a live demo, `featured: true` is not enough: `Home.jsx` places the four featured tiles by slug and each has its own component in `src/tiles/`.
+4. Run `npm test` (`projects.test.js` checks the shape), then `npm run resume` to refresh the PDF.
+
+Use `TODO-CONFIRM:` in a string for anything that still needs an answer. The projects test file has a pending check for that marker.
+
+The phone number lives in `resume/contact.js`, not in the site content. Only the résumé imports it, so it never reaches the site bundle. Keep it there.
+
+## Privacy and security
+
+- The camera starts only when the visitor clicks "Try it with your camera". Video is processed on the device. No frames are stored or sent.
+- MediaPipe ships a usage logger that posts to a Google endpoint. `vite.config.js` rewrites that URL at build time to an unfetchable address, so the logger fails and stops.
+- In production builds, `vite.config.js` injects a Content-Security-Policy meta tag. It limits scripts to the site (plus WebAssembly), and network requests to the site and `https://api.github.com`. Dev builds skip it.
+- `scripts/check-dist.mjs` fails the build on Google API references, the phone number, or any `https://` host outside its allowlist.
+
+## Pose model
+
+Live tracking needs `public/mediapipe/pose_landmarker_lite.task`. It is committed (about 5.8 MB, from Google's MediaPipe model storage, `pose_landmarker_lite/float16/latest`). If it is missing, the camera tile shows "Live tracking couldn't start, so you're seeing the demo motion instead." The demo motion keeps running. The wasm files are copied automatically by `predev` and `prebuild`.
+
+## Deploy
+
+`.github/workflows/deploy.yml` runs on every push to `main` (and on manual dispatch). It runs `npm ci`, `npm run build`, and publishes `dist/` to GitHub Pages. `.github/workflows/preview.yml` also exists; it is not described here.
+
+There is no `public/CNAME` in the repository, and the deploy workflow does not write one. The custom domain is therefore set in the GitHub Pages settings, not in the code.

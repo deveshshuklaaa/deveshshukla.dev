@@ -1,0 +1,14 @@
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}

@@ -6,56 +6,63 @@ const REPOSITORIES = [
     key: 'cyberlabx',
     owner: 'deveshshuklaaa',
     repo: 'CyberLabX',
-    title: 'CyberLabX',
-    description: 'Browser-Based Virtual Cybersecurity Laboratory with dynamic container lifecycle provisioning via dockerode.',
     primaryLanguage: 'TypeScript',
-    role: 'Lead Architect / Author',
     repoUrl: 'https://github.com/deveshshuklaaa/CyberLabX'
   },
   {
     key: 'stockbill',
     owner: 'deveshshuklaaa',
     repo: 'StockBill',
-    title: 'StockBill',
-    description: 'Inventory Management and Billing System with Django REST Framework, PostgreSQL ACID transactions, and React.',
     primaryLanguage: 'Python',
-    role: 'Lead Architect / Author',
     repoUrl: 'https://github.com/deveshshuklaaa/StockBill'
   },
   {
     key: 'hemophysio',
     owner: 'dhruvsharma06-web',
     repo: 'Haemophilia',
-    title: 'HemoPhysio',
-    description: 'Haemophilia Exercise Analysis and Assisted Physiotherapy Evaluation using 34 kinematic features and PyTorch LSTMs.',
     primaryLanguage: 'Python',
-    role: 'ML & Kinematic Pipeline Co-Author',
     repoUrl: 'https://github.com/dhruvsharma06-web/Haemophilia'
   },
   {
     key: 'smartspray',
     owner: 'dhruvsharma06-web',
     repo: 'smart_spray_ai',
-    title: 'SmartSpray',
-    description: 'AI-Powered Intelligent Pesticide Sprinkling System with YOLO detection, FastAPI bridge, and ESP32 pump control.',
     primaryLanguage: 'Python',
-    role: 'Vision & Microcontroller Control Co-Author',
     repoUrl: 'https://github.com/dhruvsharma06-web/smart_spray_ai'
   },
   {
     key: 'portfolio',
     owner: 'deveshshuklaaa',
     repo: 'deveshshukla.dev',
-    title: 'Engineering Mission Control',
-    description: 'Cinematic portfolio, interactive engineering laboratory, and verifiable proof of work built with React & Vite.',
     primaryLanguage: 'JavaScript',
-    role: 'Author',
     repoUrl: 'https://github.com/deveshshuklaaa/deveshshukla.dev'
+  },
+  {
+    key: 'pura-air',
+    owner: 'deveshshuklaaa',
+    repo: 'pura-air-platform',
+    primaryLanguage: 'Dart',
+    repoUrl: 'https://github.com/deveshshuklaaa/pura-air-platform'
+  },
+  {
+    key: 'reserve-juggler',
+    owner: 'deveshshuklaaa',
+    repo: 'reserve-juggler',
+    primaryLanguage: 'HTML',
+    repoUrl: 'https://github.com/deveshshuklaaa/reserve-juggler'
+  },
+  {
+    key: 'skillconnect',
+    owner: 'deveshshuklaaa',
+    repo: 'SkillConnect',
+    primaryLanguage: 'Java',
+    repoUrl: 'https://github.com/deveshshuklaaa/SkillConnect'
   }
 ]
 
-const CACHE_KEY = 'mc_github_repo_cache_v2'
-const CACHE_TTL_MS = 60 * 60 * 1000 // 1 hour
+const CACHE_KEY = 'mc_github_repo_cache_v4'
+const FULL_TTL_MS = 60 * 60 * 1000 // 1 hour for fully live results
+const PARTIAL_TTL_MS = 5 * 60 * 1000 // 5 minutes for partial results
 
 // Stars, forks and dates are shown only when they come live from the GitHub API.
 // Offline records carry no numbers, so nothing on the page is invented.
@@ -66,8 +73,14 @@ export async function fetchGitHubRepositories() {
     const cached = sessionStorage.getItem(CACHE_KEY)
     if (cached) {
       const parsed = JSON.parse(cached)
-      if (Date.now() - parsed.timestamp < CACHE_TTL_MS) {
-        return { data: parsed.repos, source: 'cache', lastFetched: parsed.timestamp }
+      const ttl = parsed.source === 'partial' ? PARTIAL_TTL_MS : FULL_TTL_MS
+      if (Date.now() - parsed.timestamp < ttl) {
+        return {
+          data: parsed.repos,
+          source: 'cache',
+          cachedSource: parsed.source,
+          lastFetched: parsed.timestamp
+        }
       }
     }
   } catch (err) {
@@ -98,10 +111,14 @@ export async function fetchGitHubRepositories() {
   const liveCount = results.filter((r) => r.live).length
   const source = liveCount === results.length ? 'network' : liveCount === 0 ? 'offline' : 'partial'
 
-  // Cache only complete live results, so a rate-limited visit retries next time.
-  if (source === 'network') {
+  // Cache full (1 hour) and partial (5 minutes) results. Offline is never cached,
+  // so a rate-limited visit retries next time.
+  if (source !== 'offline') {
     try {
-      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), repos: results }))
+      sessionStorage.setItem(
+        CACHE_KEY,
+        JSON.stringify({ timestamp: Date.now(), source, repos: results })
+      )
     } catch {
       // quota or private browsing
     }

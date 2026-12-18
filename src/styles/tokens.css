@@ -1,0 +1,33 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+:root {
+  --ground: #f3f2ee;
+  --tile: #ffffff;
+  --border: #e3e1da;
+  --ink: #131316;
+  --muted: #5b5a63;
+  --accent: #2b59ff;
+  --accent-ink: #1a3fd1;
+  --accent-soft: #eef2ff;
+  --accent-soft-ink: #1f3fbf;
+  --dark: #121216;
+  --dark-2: #1b1b21;
+  --dark-muted: #a9a8b2;
+  --dark-text: #f3f2ee;
+  --demo: #ff7a3d;
+  --surface-sunk: #f7f6f2;
+  --highlight: #e4ebff;
+
+  --radius-tile: 24px;
+  --radius-control: 12px;
+  --gap: 16px;
+
+  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --content-max: 1320px;
+}

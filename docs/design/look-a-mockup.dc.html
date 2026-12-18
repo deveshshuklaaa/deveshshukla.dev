@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Devesh Shukla portfolio: bento homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F2EE}
+a{color:#2B59FF}a:hover{color:#1A3FD1}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.c2{grid-column:span 2}.r2{grid-row:span 2}
+@media (max-width:1040px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:660px){.bento{grid-template-columns:minmax(0,1fr)}.c2{grid-column:auto}.r2{grid-row:auto}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F3F2EE; color: #131316; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+<div style="max-width: 1320px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 48px) 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<a href="#" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #131316; font: 700 18px/1 'Space Grotesk', sans-serif"><span style="width: 34px; height: 34px; border-radius: 10px; background: #131316; color: #F3F2EE; display: grid; place-items: center; font-size: 14px">DS</span>Devesh Shukla</a>
+<nav aria-label="Main" style="display: flex; gap: 6px; flex-wrap: wrap">
+<a href="#work" style="padding: 10px 14px; border-radius: 999px; color: #131316; text-decoration: none; font-weight: 500">Work</a>
+<a href="#about" style="padding: 10px 14px; border-radius: 999px; color: #131316; text-decoration: none; font-weight: 500">About</a>
+<a href="#" style="padding: 10px 14px; border-radius: 999px; color: #131316; text-decoration: none; font-weight: 500">Résumé</a>
+<a href="#contact" style="padding: 10px 16px; border-radius: 999px; background: #131316; color: #FFFFFF; text-decoration: none; font-weight: 500">Get in touch</a>
+</nav>
+</header>
+
+<main id="work" class="bento">
+
+<section class="tile c2 r2" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 24px; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 20px">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: #EEF2FF; color: #1F3FBF; font-size: 13px; font-weight: 500"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #2B59FF"></span>Open to SWE roles &amp; ML/systems internships</span>
+<h1 style="margin: 0; font: 700 clamp(44px, 6vw, 76px)/0.95 'Space Grotesk', sans-serif; letter-spacing: -0.03em">Devesh Shukla</h1>
+<p style="margin: 0; font: 500 clamp(19px, 2vw, 24px)/1.35 'Space Grotesk', sans-serif; color: #131316; max-width: 30ch">I build backend systems, computer-vision pipelines, and the firmware that turns them into action.</p>
+<p style="margin: 0; color: #5B5A63; max-width: 52ch">IT undergraduate at K. J. Somaiya Institute of Technology, Mumbai (graduating 2028). Four projects across Django, PyTorch, Docker and ESP32, each with a case study showing what I built and why.</p>
+<div style="margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap">
+<a href="#" style="padding: 13px 20px; border-radius: 12px; background: #2B59FF; color: #FFFFFF; text-decoration: none; font-weight: 600">Download résumé</a>
+<a href="#" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #D6D4CC; color: #131316; text-decoration: none; font-weight: 500">GitHub</a>
+<a href="#" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #D6D4CC; color: #131316; text-decoration: none; font-weight: 500">LinkedIn</a>
+<a href="#" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #D6D4CC; color: #131316; text-decoration: none; font-weight: 500">LeetCode</a>
+</div>
+</section>
+
+<section class="tile c2 r2" style="background: #121216; color: #F3F2EE; border-radius: 24px; padding: clamp(20px, 2.6vw, 32px); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<span style="font: 500 12px/1 'JetBrains Mono', monospace; color: #A9A8B2; letter-spacing: 0.04em">01 · HEMOPHYSIO · COMPUTER VISION + TEMPORAL ML</span>
+<span style="font: 500 11px/1 'JetBrains Mono', monospace; color: #FF7A3D; border: 1px solid #5A3221; padding: 6px 9px; border-radius: 999px">DEMO MOTION</span>
+</div>
+<h2 style="margin: 0; font: 600 clamp(24px, 2.4vw, 30px)/1.15 'Space Grotesk', sans-serif">Video → pose landmarks → joint angles → LSTM</h2>
+<div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: stretch; flex: 1">
+<svg viewBox="0 0 300 250" role="img" aria-label="Animated pose skeleton flexing its elbow, with the elbow angle marked" style="flex: 1 1 240px; min-width: 0; max-height: 280px; background: #1B1B21; border-radius: 16px">
+<circle cx="128" cy="36" r="16" fill="none" stroke="#6E6D78" stroke-width="3"></circle>
+<path d="M110 70 L150 70 M110 70 L118 172 M150 70 L146 172 M118 172 L146 172 M110 70 L100 128 L96 186 M118 172 L112 250 M146 172 L152 250" stroke="#6E6D78" stroke-width="3" fill="none" stroke-linecap="round"></path>
+<line x1="150" y1="70" x2="{{ex}}" y2="{{ey}}" stroke="#FF7A3D" stroke-width="5" stroke-linecap="round"></line>
+<line x1="{{ex}}" y1="{{ey}}" x2="{{wx}}" y2="{{wy}}" stroke="#FF7A3D" stroke-width="5" stroke-linecap="round"></line>
+<path d="{{arc}}" stroke="#FFFFFF" stroke-width="2" fill="none"></path>
+<circle cx="150" cy="70" r="5" fill="#FFFFFF"></circle>
+<circle cx="{{ex}}" cy="{{ey}}" r="6" fill="#FFFFFF"></circle>
+<circle cx="{{wx}}" cy="{{wy}}" r="5" fill="#FFFFFF"></circle>
+<circle cx="110" cy="70" r="4" fill="#6E6D78"></circle><circle cx="118" cy="172" r="4" fill="#6E6D78"></circle><circle cx="146" cy="172" r="4" fill="#6E6D78"></circle>
+</svg>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #1B1B21; border-radius: 14px; padding: 10px 12px"><div style="font-size: 12px; color: #A9A8B2">Elbow flexion</div><div style="font: 600 24px/1.15 'Space Grotesk', sans-serif; white-space: nowrap">{{angle}}°</div></div>
+<div style="background: #1B1B21; border-radius: 14px; padding: 10px 12px"><div style="font-size: 12px; color: #A9A8B2">Angular velocity</div><div style="font: 600 24px/1.15 'Space Grotesk', sans-serif; white-space: nowrap">{{vel}}°/s</div></div>
+</div>
+<div style="background: #1B1B21; border-radius: 14px; padding: 12px 14px">
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #A9A8B2"><span>Angle over the last 3 s</span><span>Rep {{rep}}</span></div>
+<svg viewBox="0 0 200 56" aria-hidden="true" style="width: 100%; height: 56px; display: block; margin-top: 6px"><polyline points="{{spark}}" fill="none" stroke="#FF7A3D" stroke-width="2"></polyline></svg>
+</div>
+<p style="margin: 0; font-size: 13px; color: #C9C8D0">Leave-One-Subject-Out evaluation on 195 verified reps: <strong style="color: #FFFFFF">~78.97% accuracy, 77.42% balanced</strong>. My part: the ML and kinematic-feature pipeline (co-author). Research prototype, not a diagnostic device.</p>
+</div>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+<button type="button" onClick="{{toggleCam}}" style="padding: 12px 18px; border-radius: 12px; border: 0; background: #FF7A3D; color: #131316; font: 600 14px/1 Inter, sans-serif; cursor: pointer">Try it with your camera</button>
+<a href="#" style="padding: 12px 16px; color: #F3F2EE; font-weight: 500">Read the case study →</a>
+</div>
+<sc-if value="{{camNote}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 13px; color: #C9C8D0">On the live site this button asks for camera access and runs pose tracking in the browser, so a recruiter sees their own elbow angle. Nothing is uploaded. This mockup plays recorded motion instead.</p>
+</sc-if>
+</section>
+
+<section class="tile" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: 500 12px/1 'JetBrains Mono', monospace; color: #5B5A63">02 · FULL-STACK</span>
+<h2 style="margin: 0; font: 600 22px/1.15 'Space Grotesk', sans-serif">StockBill</h2>
+<p style="margin: 0; color: #5B5A63; font-size: 14px">Billing that never oversells: every sale locks the stock row inside one transaction.</p>
+<div style="background: #F7F6F2; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font: 400 12.5px/1.4 'JetBrains Mono', monospace">
+<sc-for list="{{stock}}" as="item" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; padding: 4px 8px; border-radius: 8px; background: {{item.bg}}"><span>{{item.name}}</span><strong>{{item.qty}}</strong></div>
+</sc-for>
+<div style="color: #5B5A63; font-size: 11.5px">BEGIN · SELECT … FOR UPDATE · COMMIT ✓</div>
+</div>
+<span style="font-size: 13px; color: #5B5A63">Django REST · PostgreSQL · React · Docker</span>
+<a href="#" style="margin-top: auto; font-weight: 600; text-decoration: none">Case study →</a>
+</section>
+
+<section class="tile" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: 500 12px/1 'JetBrains Mono', monospace; color: #5B5A63">03 · EDGE AI + HARDWARE</span>
+<h2 style="margin: 0; font: 600 22px/1.15 'Space Grotesk', sans-serif">SmartSpray</h2>
+<p style="margin: 0; color: #5B5A63; font-size: 14px">YOLO finds weeds, a FastAPI bridge tells an ESP32 pump when to spray.</p>
+<svg viewBox="0 0 280 110" role="img" aria-label="Camera view: a detection box moving between weeds" style="width: 100%; background: #F7F6F2; border-radius: 14px; display: block">
+<g fill="#93A89B"><ellipse cx="32" cy="66" rx="6" ry="13"></ellipse><ellipse cx="42" cy="70" rx="6" ry="12" transform="rotate(35 42 70)"></ellipse><ellipse cx="142" cy="70" rx="6" ry="13"></ellipse><ellipse cx="152" cy="74" rx="6" ry="12" transform="rotate(35 152 74)"></ellipse></g>
+<g fill="#C77F22"><ellipse cx="86" cy="44" rx="10" ry="5"></ellipse><ellipse cx="88" cy="50" rx="5" ry="9"></ellipse><ellipse cx="196" cy="48" rx="10" ry="5"></ellipse><ellipse cx="198" cy="54" rx="5" ry="9"></ellipse><ellipse cx="244" cy="72" rx="10" ry="5"></ellipse><ellipse cx="246" cy="78" rx="5" ry="9"></ellipse></g>
+<rect x="{{boxX}}" y="{{boxY}}" width="40" height="40" rx="4" fill="none" stroke="#2B59FF" stroke-width="2.5" opacity="{{boxOpacity}}"></rect>
+</svg>
+<div role="group" aria-label="Operating mode" style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+<button type="button" onClick="{{m.pick}}" aria-pressed="{{m.pressed}}" style="padding: 8px 11px; border-radius: 999px; border: 1px solid #D6D4CC; background: {{m.bg}}; color: {{m.fg}}; font: 500 12px/1 'JetBrains Mono', monospace; cursor: pointer">{{m.label}}</button>
+</sc-for>
+</div>
+<span style="font-size: 13px; color: #131316">{{sprayStatus}}</span>
+<span style="font-size: 13px; color: #5B5A63">My part: vision and ESP32 control (co-author)</span>
+<a href="#" style="margin-top: auto; font-weight: 600; text-decoration: none">Case study →</a>
+</section>
+
+<section class="tile" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: 500 12px/1 'JetBrains Mono', monospace; color: #5B5A63">04 · SECURITY + CONTAINERS</span>
+<h2 style="margin: 0; font: 600 22px/1.15 'Space Grotesk', sans-serif">CyberLabX</h2>
+<p style="margin: 0; color: #5B5A63; font-size: 14px">Each student gets a throwaway Docker lab on its own network, with CPU and RAM limits.</p>
+<div style="background: #F7F6F2; border-radius: 14px; padding: 10px; display: flex; flex-wrap: wrap; gap: 6px; font: 500 11.5px/1 'JetBrains Mono', monospace">
+<sc-for list="{{lifecycle}}" as="s" hint-placeholder-count="6">
+<span style="padding: 7px 9px; border-radius: 8px; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</span>
+</sc-for>
+</div>
+<span style="font-size: 13px; color: #5B5A63">Node.js · dockerode · React · MongoDB</span>
+<a href="#" style="margin-top: auto; font-weight: 600; text-decoration: none">Case study →</a>
+</section>
+
+<section class="tile" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<span style="font: 500 12px/1 'JetBrains Mono', monospace; color: #5B5A63">TOOLKIT</span>
+<div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 13px">Backend</strong><span style="color: #5B5A63; font-size: 14px">Django REST, FastAPI, Node.js, PostgreSQL, MongoDB</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 13px">ML &amp; vision</strong><span style="color: #5B5A63; font-size: 14px">PyTorch, MediaPipe, YOLO, OpenCV, scikit-learn</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 13px">Embedded</strong><span style="color: #5B5A63; font-size: 14px">ESP32, C++, PWM and serial control</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 13px">Infra</strong><span style="color: #5B5A63; font-size: 14px">Docker, Docker Compose, GitHub Actions</span></div>
+</section>
+
+<section id="about" class="tile" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<span style="font: 500 12px/1 'JetBrains Mono', monospace; color: #5B5A63">EXPERIENCE</span>
+<div><strong style="font: 600 17px/1.3 'Space Grotesk', sans-serif">Software Developer Intern</strong><div style="color: #5B5A63; font-size: 14px">K. J. Somaiya Institute of Technology · 2 months</div><p style="margin: 6px 0 0; font-size: 14px">Full-stack work on internal web apps used across the institute.</p></div>
+<div><strong style="font: 600 17px/1.3 'Space Grotesk', sans-serif">BTech, Information Technology</strong><div style="color: #5B5A63; font-size: 14px">K. J. Somaiya Institute of Technology · 2028</div></div>
+</section>
+
+<section class="tile" style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<span style="font: 500 12px/1 'JetBrains Mono', monospace; color: #5B5A63">ON GITHUB · LIVE</span>
+<sc-for list="{{repos}}" as="r" hint-placeholder-count="5">
+<a href="#" style="display: flex; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px solid #EEEDE8; text-decoration: none; color: #131316; font-size: 14px"><span>{{r.name}}</span><span style="color: #5B5A63; font-size: 12.5px">{{r.lang}}</span></a>
+</sc-for>
+<span style="font-size: 12.5px; color: #5B5A63">Stars, forks and last push load from the GitHub API on the real site.</span>
+</section>
+
+<section id="contact" class="tile c2" style="background: #2B59FF; color: #FFFFFF; border-radius: 24px; padding: clamp(22px, 3vw, 34px); display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font: 700 clamp(28px, 3vw, 40px)/1.05 'Space Grotesk', sans-serif; letter-spacing: -0.02em">Hiring for backend, ML or systems work?</h2>
+<p style="margin: 0; color: #E3E9FF; max-width: 46ch">Email is the fastest way to reach me.</p>
+<div style="margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+<a href="#" style="padding: 13px 20px; border-radius: 12px; background: #FFFFFF; color: #1A3FD1; text-decoration: none; font-weight: 600; overflow-wrap: anywhere">deveshshukla152005@gmail.com</a>
+<a href="#" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #8FA6FF; color: #FFFFFF; text-decoration: none; font-weight: 500">Résumé (PDF)</a>
+</div>
+</section>
+
+</main>
+
+<footer style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: #5B5A63; font-size: 13px; padding-top: 8px">
+<span>© 2026 Devesh Shukla · Mumbai, India</span>
+<span>Built with React and Vite · source on GitHub</span>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1480}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.onMq = () => (this.mq.matches ? this.stop() : this.start());
+    this.mq.addEventListener('change', this.onMq);
+    if (!this.mq.matches) this.start();
+  }
+  componentWillUnmount() {
+    this.stop();
+    if (this.mq) this.mq.removeEventListener('change', this.onMq);
+  }
+  start() {
+    if (this.timer) return;
+    this.t0 = performance.now() - ((this.state && this.state.t) || 1.2) * 1000;
+    this.timer = setInterval(() => this.setState({ t: (performance.now() - this.t0) / 1000 }), 50);
+  }
+  stop() {
+    clearInterval(this.timer);
+    this.timer = null;
+  }
+  renderVals() {
+    const st = this.state || {};
+    const t = st.t ?? 1.2, R = Math.PI / 180, f = (n) => n.toFixed(1);
+    const thetaAt = (s) => 105 + 65 * Math.cos((s * 2 * Math.PI) / 3);
+    const th = thetaAt(t);
+    const E = [150 + 70 * Math.cos(100 * R), 70 + 70 * Math.sin(100 * R)];
+    const fd = (-80 + th) * R;
+    const W = [E[0] + 62 * Math.cos(fd), E[1] + 62 * Math.sin(fd)];
+    const a1 = [E[0] + 22 * Math.cos(-80 * R), E[1] + 22 * Math.sin(-80 * R)];
+    const a2 = [E[0] + 22 * Math.cos(fd), E[1] + 22 * Math.sin(fd)];
+    const spark = [];
+    for (let i = 0; i < 40; i++) {
+      const s = t - 3 + (i * 3) / 39;
+      spark.push(f((i * 200) / 39) + ',' + f(52 - ((thetaAt(s) - 40) / 130) * 48));
+    }
+
+    const weeds = [[86, 48], [196, 52], [244, 76]];
+    const step = t / 1.6, target = weeds[Math.floor(step) % 3], locked = step % 1 > 0.5;
+    const mode = st.mode ?? 'AUTO';
+    const sprayStatus = mode === 'AUTO'
+      ? (locked ? 'Weed locked → pump pulse sent to ESP32' : 'Scanning the row…')
+      : mode === 'ASSISTED'
+        ? (locked ? 'Weed found → waiting for operator approval' : 'Scanning the row…')
+        : 'Vision paused · operator has direct control';
+
+    const sales = Math.floor(t / 2.2) % 30, last = (sales + 2) % 3;
+    const base = [['Biscuits 250g', 120], ['Tea 500g', 64], ['Detergent 1kg', 38]];
+    const stock = base.map(([name, q], i) => ({
+      name,
+      qty: q - Math.floor((sales - i + 2) / 3),
+      bg: sales > 0 && i === last ? '#E4EBFF' : 'transparent'
+    }));
+
+    const states = ['IDLE', 'REQUESTED', 'PROVISIONING', 'RUNNING', 'TERMINATING', 'STOPPED'];
+    const active = Math.floor(t / 1.2) % states.length;
+
+    return {
+      ex: f(E[0]), ey: f(E[1]), wx: f(W[0]), wy: f(W[1]),
+      arc: 'M' + f(a1[0]) + ' ' + f(a1[1]) + ' A22 22 0 0 1 ' + f(a2[0]) + ' ' + f(a2[1]),
+      angle: Math.round(th),
+      vel: Math.round(Math.abs(65 * Math.sin((t * 2 * Math.PI) / 3) * (2 * Math.PI / 3))),
+      rep: (Math.floor(t / 3) % 20) + 1,
+      spark: spark.join(' '),
+      camNote: !!st.camNote,
+      toggleCam: () => this.setState({ camNote: !st.camNote }),
+      boxX: target[0] - 20, boxY: target[1] - 20,
+      boxOpacity: mode === 'MANUAL' ? 0 : locked ? 1 : 0.45,
+      sprayStatus,
+      modes: ['AUTO', 'ASSISTED', 'MANUAL'].map((m) => ({
+        label: m,
+        pressed: m === mode ? 'true' : 'false',
+        bg: m === mode ? '#131316' : '#FFFFFF',
+        fg: m === mode ? '#FFFFFF' : '#131316',
+        pick: () => this.setState({ mode: m })
+      })),
+      stock,
+      lifecycle: states.map((label, i) => ({
+        label,
+        bg: i === active ? '#131316' : '#FFFFFF',
+        fg: i === active ? '#FFFFFF' : '#5B5A63'
+      })),
+      repos: [
+        { name: 'CyberLabX', lang: 'TypeScript' },
+        { name: 'StockBill', lang: 'Python' },
+        { name: 'Haemophilia (team)', lang: 'Python' },
+        { name: 'smart_spray_ai (team)', lang: 'Python' },
+        { name: 'deveshshukla.dev', lang: 'JavaScript' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
