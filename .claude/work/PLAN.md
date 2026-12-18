@@ -479,3 +479,13 @@ verify: npm run lint && npm run build && npx vitest run
 | F4 ✅ | frontend-dev | App, Home, CaseStudy, ExperienceTile, tiles.css, SmartSpray, demos.css, base.css | skip link, one main per route, focus h1 on route change, heading outline, SmartSpray mode status |
 | F5 ✅ | frontend-dev | GitHubTile.*, githubService(.test).js | links new tab; single offline note; drop dead fields; cache partial 5 min |
 Lead did: dead font preloads removed, eslint covers .mjs + node globals, useTicker 4 ms slack, `Claude outputs/` gitignored, phone redacted from PLAN.md, case-study <main>.
+
+## Round 2 (user feedback 2026-12-18)
+Findings: (1) project row + toolkit grow/shrink 471↔490 px every few s because SmartSpray's status text wraps 1↔2 lines; everything below jumps. (2) Toolkit sits in the project row. (3) Only HemoPhysio has a real demo; the other tiles loop an illustration. (4) Content must be re-checked against every repo; add live demo links (+ StockBill demo login).
+
+Decisions
+- No auto-looping motion in project tiles. StockBill, SmartSpray, CyberLabX become click-driven demos of each project's core idea; they animate only after a click and stop. Every dynamic text area reserves its final size (no layout shift; CLS 0).
+- Pose demo keeps its motion (hero) but gets a Pause/Play button (WCAG 2.2.2).
+- Grid becomes 12 columns ≥1041px: Intro 6 | Pose 6 · StockBill 4 | SmartSpray 4 | CyberLabX 4 · MORE PROJECTS: PURA 6 | RJ 3 | SC 3 · Experience 4 | Toolkit 4 | GitHub 4 · Contact 12 (horizontal). 661–1040px: 6 columns (Intro 6, Pose 6, featured 3+3 then 6, PURA 6, RJ 3, SC 3, Experience 3, Toolkit 3, GitHub 6, Contact 6). ≤660px: 1 column.
+- Contract additions on Project: `demoUrl: string|null`, `demoLogin: {username,password,note}|null`. Shared `src/components/DemoLink.jsx` ({project, tone}) renders "Live demo ↗" + login; renders nothing when demoUrl is null. Used by every project tile, the case-study facts row and the résumé (URL only, never the login).
+- check-dist allowlist must include demoUrl hosts (read from src/content/projects.js).

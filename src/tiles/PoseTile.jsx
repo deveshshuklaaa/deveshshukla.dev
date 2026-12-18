@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Tile from '../components/Tile.jsx';
+import DemoLink from '../components/DemoLink.jsx';
 import { projectHref } from '../lib/router.js';
 import { useTicker } from '../lib/useTicker.js';
 import { createRepCounter, demoAngleSeries, demoArm, smooth } from '../lib/pose/poseMath.js';
@@ -11,6 +12,22 @@ const MESSAGES = {
   unsupported: "This browser or device can't run live camera tracking, so you're seeing the demo motion.",
   failed: "Live tracking couldn't start, so you're seeing the demo motion instead.",
 };
+
+const REDUCED_QUERY = '(prefers-reduced-motion: reduce)';
+
+function usePrefersReduced() {
+  const [reduced, setReduced] = useState(
+    () => typeof window.matchMedia === 'function' && window.matchMedia(REDUCED_QUERY).matches,
+  );
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return undefined;
+    const mq = window.matchMedia(REDUCED_QUERY);
+    const onChange = (e) => setReduced(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  return reduced;
+}
 
 const f1 = (n) => n.toFixed(1);
 
@@ -32,8 +49,11 @@ export default function PoseTile({ project }) {
   const [announce, setAnnounce] = useState('');
   const [note, setNote] = useState('');
 
+  const [paused, setPaused] = useState(false);
+  const reduced = usePrefersReduced();
+
   const live = status === 'live';
-  const t = useTicker(rootRef, { fps: 20, still: 1.2 });
+  const t = useTicker(rootRef, { fps: 20, still: 1.2, paused });
   const arm = demoArm(t);
   const rep = (Math.floor(t / 3) % 20) + 1;
 
@@ -155,7 +175,20 @@ export default function PoseTile({ project }) {
           <span className={styles.eyebrow}>
             {project.number} · {project.title.toUpperCase()} · {project.label}
           </span>
-          <span className={styles.chip}>{live ? 'LIVE' : 'DEMO MOTION'}</span>
+          <span className={styles.headEnd}>
+            {!live && !reduced && (
+              <button
+                type="button"
+                className={styles.pause}
+                aria-pressed={paused}
+                aria-label={paused ? 'Play demo motion' : 'Pause demo motion'}
+                onClick={() => setPaused((p) => !p)}
+              >
+                {paused ? 'Play' : 'Pause'}
+              </button>
+            )}
+            <span className={styles.chip}>{live ? 'LIVE' : 'DEMO MOTION'}</span>
+          </span>
         </div>
 
         <h2 className={styles.title}>Video → pose landmarks → joint angles → form check</h2>
@@ -251,6 +284,7 @@ export default function PoseTile({ project }) {
             Read the case study →
           </a>
         </div>
+        <DemoLink project={project} tone="dark" />
 
         {message && (
           <p className={styles.note} role="status">

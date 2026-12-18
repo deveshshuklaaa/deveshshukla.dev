@@ -32,6 +32,33 @@
   border-radius: 999px;
 }
 
+.headEnd {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pause {
+  min-width: 56px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--dark-muted);
+  background: transparent;
+  color: var(--dark-text);
+  font: 500 11px/1 var(--font-mono);
+  cursor: pointer;
+}
+
+.pause:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.pause:focus-visible {
+  outline: 2px solid var(--demo);
+  outline-offset: 2px;
+}
+
 .title {
   margin: 0;
   font: 600 clamp(24px, 2.4vw, 30px) / 1.15 var(--font-display);

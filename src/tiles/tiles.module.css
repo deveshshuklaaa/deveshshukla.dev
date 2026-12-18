@@ -199,6 +199,37 @@
   padding: clamp(22px, 3vw, 34px);
 }
 
+.contactText {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.contactActions {
+  margin-top: 0;
+  min-width: 0;
+}
+
+@media (min-width: 661px) {
+  .contact {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 32px;
+  }
+
+  .contactText {
+    flex: 1 1 320px;
+  }
+
+  .contactActions {
+    flex: 0 1 auto;
+    justify-content: flex-end;
+  }
+}
+
 .contactHeading {
   margin: 0;
   font: 700 clamp(28px, 3vw, 40px) / 1.05 var(--font-display);

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import DemoLink from '../components/DemoLink.jsx';
 import { projects, getProject } from '../content/projects.js';
 import { projectHref } from '../lib/router.js';
 import styles from './CaseStudy.module.css';
@@ -61,6 +62,14 @@ export default function CaseStudy({ slug }) {
         <a className={styles.repo} href={project.repoUrl} target="_blank" rel="noreferrer">
           View source on GitHub <span aria-hidden="true">↗</span>
         </a>
+        {project.demoUrl && (
+          <div className={styles.demo}>
+            <DemoLink project={project} />
+            {project.demoLogin && (
+              <p className={styles.demoNote}>Shared demo account. Please don't change its data.</p>
+            )}
+          </div>
+        )}
       </header>
 
       <section className={styles.section} aria-labelledby="cs-problem">

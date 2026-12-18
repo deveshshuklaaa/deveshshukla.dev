@@ -71,6 +71,16 @@
   font-weight: 500;
 }
 
+.demo {
+  margin-top: 4px;
+}
+
+.demoNote {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .section {
   margin-top: 40px;
 }

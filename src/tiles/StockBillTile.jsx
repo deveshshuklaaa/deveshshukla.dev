@@ -1,45 +1,147 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Tile from '../components/Tile.jsx';
-import { useTicker } from '../lib/useTicker.js';
+import DemoLink from '../components/DemoLink.jsx';
 import { projectHref } from '../lib/router.js';
-import styles from './demos.module.css';
+import demo from './demos.module.css';
+import styles from './StockBillTile.module.css';
 
-const BASE = [
-  ['Biscuits 250g', 120],
-  ['Tea 500g', 64],
-  ['Detergent 1kg', 38],
-];
+const STEP_MS = 550;
+
+const SCENARIOS = {
+  lock: {
+    lines: [
+      'T1 BEGIN · SELECT … FOR UPDATE (lock acquired)',
+      'T2 BEGIN · SELECT … FOR UPDATE (waiting for T1)',
+      'T1 stock 3 → 1 · COMMIT ✓',
+      'T2 lock acquired · stock 1 < 2 · ROLLBACK',
+      'Result: 2 sold, stock 1, nothing oversold ✓',
+    ],
+    stockAt: [3, 3, 1, 1, 1],
+    ok: true,
+  },
+  nolock: {
+    lines: [
+      'T1 reads stock 3',
+      'T2 reads stock 3',
+      'T1 writes 3 − 2 = 1 · COMMIT',
+      'T2 writes 3 − 2 = 1 · COMMIT',
+      'Result: 4 sold, but stock shows 1, so 2 units were oversold ✗',
+    ],
+    stockAt: [3, 3, 1, 1, 1],
+    ok: false,
+  },
+};
 
 export default function StockBillTile({ project }) {
-  const ref = useRef(null);
-  const t = useTicker(ref);
-  const sales = Math.floor(t / 2.2) % 30;
-  const last = (sales + 2) % 3;
+  const [mode, setMode] = useState('lock');
+  const [shown, setShown] = useState(0); // number of log lines visible
+  const [running, setRunning] = useState(false);
+  const [status, setStatus] = useState('');
+  const timers = useRef([]);
+
+  const clearTimers = () => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+  };
+  useEffect(() => clearTimers, []);
+
+  const scenario = SCENARIOS[mode];
+  const finished = !running && shown === scenario.lines.length;
+  const stock = shown === 0 ? 3 : scenario.stockAt[shown - 1];
+
+  const run = () => {
+    clearTimers();
+    setStatus('');
+    const total = scenario.lines.length;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      setShown(total);
+      setRunning(false);
+      setStatus(scenario.lines[total - 1]);
+      return;
+    }
+    setShown(0);
+    setRunning(true);
+    for (let i = 1; i <= total; i += 1) {
+      timers.current.push(
+        setTimeout(() => {
+          setShown(i);
+          if (i === total) {
+            setRunning(false);
+            setStatus(scenario.lines[total - 1]);
+          }
+        }, i * STEP_MS),
+      );
+    }
+  };
+
+  const pick = (next) => {
+    if (running || next === mode) return;
+    setMode(next);
+    setShown(0);
+    setStatus('');
+  };
 
   return (
-    <Tile ref={ref} variant="light">
-      <span className={styles.eyebrow}>{`${project.number} · ${project.label}`}</span>
-      <h2 className={styles.title}>{project.title}</h2>
-      <p className={styles.oneLiner}>{project.oneLiner}</p>
-      <div className={styles.demo}>
-        <span className="visually-hidden">
-          Illustration: stock counts drop one sale at a time, each sale locking its row inside a single database transaction.
-        </span>
-        {BASE.map(([name, qty], i) => (
-          <div
-            key={name}
-            className={`${styles.row} ${sales > 0 && i === last ? styles.rowHit : ''}`}
-            aria-hidden="true"
-          >
-            <span>{name}</span>
-            <strong>{qty - Math.floor((sales - i + 2) / 3)}</strong>
+    <Tile variant="light">
+      <span className={demo.eyebrow}>{`${project.number} · ${project.label}`}</span>
+      <h2 className={demo.title}>{project.title}</h2>
+      <p className={demo.oneLiner}>{project.oneLiner}</p>
+      <div className={styles.panel}>
+        <p className={styles.caption}>Two checkouts, one item left</p>
+        <div className={styles.product} aria-hidden="true">
+          <span>Tea 500g · T1, T2 sell 2 each</span>
+          <strong className={styles.stock}>stock {stock}</strong>
+        </div>
+        <div className={styles.controls}>
+          <div role="group" aria-label="Locking" className={styles.toggle}>
+            <button
+              type="button"
+              className={`${styles.seg} ${mode === 'lock' ? styles.segOn : ''}`}
+              aria-pressed={mode === 'lock'}
+              disabled={running}
+              onClick={() => pick('lock')}
+            >
+              With row lock
+            </button>
+            <button
+              type="button"
+              className={`${styles.seg} ${mode === 'nolock' ? styles.segOn : ''}`}
+              aria-pressed={mode === 'nolock'}
+              disabled={running}
+              onClick={() => pick('nolock')}
+            >
+              Without lock
+            </button>
           </div>
-        ))}
-        <div className={styles.log} aria-hidden="true">BEGIN · SELECT … FOR UPDATE · COMMIT ✓</div>
+          <button type="button" className={styles.run} disabled={running} onClick={run}>
+            {finished ? 'Run again' : 'Run both checkouts'}
+          </button>
+        </div>
+        <ol className={styles.log} aria-hidden="true">
+          {scenario.lines.map((line, i) => {
+            const isResult = i === scenario.lines.length - 1;
+            const cls = [
+              styles.line,
+              isResult ? styles.result : '',
+              isResult ? (scenario.ok ? styles.good : styles.bad) : '',
+              i < shown ? '' : styles.hidden,
+            ].join(' ');
+            return (
+              <li key={line} className={cls}>
+                {line}
+              </li>
+            );
+          })}
+        </ol>
+        <span role="status" className="visually-hidden">
+          {status}
+        </span>
       </div>
-      <span className={styles.meta}>{project.stack.join(' · ')}</span>
-      <span className={styles.meta}>{'My part: ' + project.role}</span>
-      <a className={styles.link} href={projectHref(project.slug)}>Case study →</a>
+      <span className={demo.meta}>{project.stack.join(' · ')}</span>
+      <span className={demo.meta}>{'My part: ' + project.role}</span>
+      <DemoLink project={project} />
+      <a className={demo.link} href={projectHref(project.slug)}>Case study →</a>
     </Tile>
   );
 }

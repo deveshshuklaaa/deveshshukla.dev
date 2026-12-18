@@ -6,7 +6,7 @@ export const toolkit = [
   { group: 'Backend', items: ['Django REST', 'FastAPI', 'Node.js', 'Java Servlets & JSP'] },
   { group: 'Data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Firebase'] },
   { group: 'ML & vision', items: ['PyTorch', 'MediaPipe', 'YOLO', 'OpenCV', 'scikit-learn'] },
-  { group: 'Embedded', items: ['ESP32', 'C++', 'PWM and serial control'] },
+  { group: 'Embedded', items: ['ESP32', 'C++', 'serial control', 'relay and MOSFET switching'] },
   { group: 'Infra', items: ['Docker', 'Docker Compose', 'GitHub Actions', 'Git', 'Apache Tomcat'] },
 ]
 

@@ -1,0 +1,74 @@
+/* Fixed heights keep the tile identical in every mode and state. */
+.statusLine {
+  display: block;
+  height: 18px;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12.5px;
+  font-family: var(--font-mono);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  overflow: hidden;
+}
+
+.act {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+  font: 600 12px/1 var(--font-mono);
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+.actAlt {
+  background: var(--tile);
+  color: var(--ink);
+}
+
+.act:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.act:focus-visible,
+.mode:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+.timer {
+  font: 500 12px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  min-width: 70px;
+  color: var(--muted);
+}
+
+.timerCut {
+  color: var(--accent-ink);
+}
+
+.box {
+  transition: transform 600ms ease-in-out, opacity 200ms linear;
+}
+
+.spray {
+  fill: #e8590c;
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box {
+    transition: none;
+  }
+}

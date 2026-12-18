@@ -61,7 +61,7 @@ export function renderResume({ profile, projects, toolkit, languages }) {
     .map(
       (p) => `<div class="entry project">
 <p><strong>${esc(p.title)}</strong> | ${esc(p.stack.join(', '))} | ${esc(p.year)}</p>
-<p class="role"><em>${esc(p.role)}</em> | ${link(p.repoUrl, shortUrl(p.repoUrl))}</p>
+<p class="role"><em>${esc(p.role)}</em> | ${link(p.repoUrl, shortUrl(p.repoUrl))}${p.demoUrl ? ` | ${link(p.demoUrl, `Live: ${shortUrl(p.demoUrl)}`)}` : ""}</p>
 <ul>${p.resumeBullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
 </div>`,
     )

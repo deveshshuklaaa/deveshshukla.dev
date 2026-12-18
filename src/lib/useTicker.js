@@ -6,12 +6,13 @@ const REDUCED_QUERY = '(prefers-reduced-motion: reduce)';
  * Shared animation clock. Returns seconds since start, throttled to `fps`.
  * Returns `still` and schedules no frames while the user prefers reduced
  * motion, the referenced element is off screen, or the tab is hidden.
- * Resumes from where it paused.
+ * Resumes from where it paused. While `paused` is true it also schedules no
+ * frames and returns the last time value (the frame freezes in place).
  * @param {{ current: Element | null }} ref element whose visibility gates the clock
- * @param {{ fps?: number, still?: number }} [options]
+ * @param {{ fps?: number, still?: number, paused?: boolean }} [options]
  * @returns {number} seconds
  */
-export function useTicker(ref, { fps = 20, still = 1.2 } = {}) {
+export function useTicker(ref, { fps = 20, still = 1.2, paused = false } = {}) {
   const [reduced, setReduced] = useState(
     () => typeof window.matchMedia === 'function' && window.matchMedia(REDUCED_QUERY).matches,
   );
@@ -45,7 +46,7 @@ export function useTicker(ref, { fps = 20, still = 1.2 } = {}) {
     return () => observer.disconnect();
   }, [ref]);
 
-  const active = !reduced && visible && !hidden;
+  const active = !reduced && visible && !hidden && !paused;
 
   useEffect(() => {
     if (!active) return undefined;

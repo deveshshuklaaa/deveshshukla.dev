@@ -1,6 +1,6 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--gap);
   scroll-margin-top: 16px;
 }
@@ -15,14 +15,11 @@
   min-width: 0;
 }
 
-.big {
-  grid-column: span 2;
-  grid-row: span 2;
-}
-
-.wide {
-  grid-column: span 2;
-}
+/* Desktop (>= 1041px): 12 columns. */
+.s6 { grid-column: span 6; }
+.s4 { grid-column: span 4; }
+.s3 { grid-column: span 3; }
+.s12 { grid-column: span 12; }
 
 .eyebrow {
   grid-column: 1 / -1;
@@ -32,23 +29,33 @@
   color: var(--muted);
 }
 
+/* Tablet (661-1040px): 6 columns. */
 @media (max-width: 1040px) {
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  .big {
-    grid-row: auto;
-  }
+  /* Intro, Pose, PURA, Contact: half-width spans become full 6 or 3 as listed. */
+  .s12 { grid-column: span 6; }
+  .s6 { grid-column: span 6; }
+  .s4 { grid-column: span 3; }
+  .s3 { grid-column: span 3; }
+
+  /* CyberLabX and GitHub fill the rest of their row. */
+  .t6 { grid-column: span 6; }
 }
 
+/* Phone (<= 660px): single column. */
 @media (max-width: 660px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .big,
-  .wide {
+  .s12,
+  .s6,
+  .s4,
+  .s3,
+  .t6 {
     grid-column: auto;
   }
 }

@@ -1,4 +1,5 @@
 import Tile from '../components/Tile.jsx';
+import DemoLink from '../components/DemoLink.jsx';
 import { projectHref } from '../lib/router.js';
 import styles from './ProjectTile.module.css';
 
@@ -50,6 +51,7 @@ export default function ProjectTile({ project, wide = false }) {
           </div>
         )}
       </div>
+      <DemoLink project={project} />
       <div className={styles.links}>
         <a className={styles.link} href={projectHref(project.slug)}>
           Case study →

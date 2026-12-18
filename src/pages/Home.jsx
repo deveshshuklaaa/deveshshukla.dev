@@ -24,27 +24,27 @@ export default function Home() {
   return (
     <main id="content" tabIndex={-1}>
       <div id="work" className={styles.grid}>
-      <div className={`${styles.item} ${styles.big}`}><IntroTile /></div>
-      <div className={`${styles.item} ${styles.big}`}><PoseTile project={hemophysio} /></div>
+      <div className={`${styles.item} ${styles.s6}`}><IntroTile /></div>
+      <div className={`${styles.item} ${styles.s6}`}><PoseTile project={hemophysio} /></div>
 
-      <div className={styles.item}><StockBillTile project={stockbill} /></div>
-      <div className={styles.item}><SmartSprayTile project={smartspray} /></div>
-      <div className={styles.item}><CyberLabXTile project={cyberlabx} /></div>
-      <div className={styles.item}><ToolkitTile /></div>
+      <div className={`${styles.item} ${styles.s4}`}><StockBillTile project={stockbill} /></div>
+      <div className={`${styles.item} ${styles.s4}`}><SmartSprayTile project={smartspray} /></div>
+      <div className={`${styles.item} ${styles.s4} ${styles.t6}`}><CyberLabXTile project={cyberlabx} /></div>
 
       <h2 className={styles.eyebrow}>MORE PROJECTS</h2>
       {moreProjects.map((project) => {
         const wide = project.slug === 'pura-air'
         return (
-          <div key={project.slug} className={`${styles.item} ${wide ? styles.wide : ''}`}>
+          <div key={project.slug} className={`${styles.item} ${wide ? styles.s6 : styles.s3}`}>
             <ProjectTile project={project} wide={wide} />
           </div>
         )
       })}
 
-      <div className={styles.item}><ExperienceTile /></div>
-      <div className={styles.item}><GitHubTile /></div>
-      <div className={`${styles.item} ${styles.wide}`}><ContactTile /></div>
+      <div className={`${styles.item} ${styles.s4}`}><ExperienceTile /></div>
+      <div className={`${styles.item} ${styles.s4}`}><ToolkitTile /></div>
+      <div className={`${styles.item} ${styles.s4} ${styles.t6}`}><GitHubTile /></div>
+      <div className={`${styles.item} ${styles.s12}`}><ContactTile /></div>
       </div>
     </main>
   )
