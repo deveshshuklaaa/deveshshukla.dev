@@ -49,14 +49,14 @@ export const profile = {
   },
   experience: [
     {
-      role: 'Software Developer Intern',
-      org: 'K. J. Somaiya Institute of Technology',
-      duration: '2 months',
-      summary: 'Full-stack work on internal web applications used across the institute.',
+      role: 'Research & Development Intern',
+      org: 'R&D Cell, K. J. Somaiya Institute of Technology',
+      duration: 'Dec 2025 – Jan 2026',
+      summary:
+        'Developed a predictive indoor air-quality management system (PURA AIR), from problem definition through feasibility analysis to a patent filing.',
       bullets: [
-        'Worked as a full-stack developer on an in-house web application, across front-end and back-end components.',
-        'Worked with the development team to build, test and debug features before deployment.',
-        'Applied web development and database coursework to college systems.',
+        'Developed a predictive, mode-driven indoor air-quality management system with real-time sensing, health-context modelling and adaptive actuator control.',
+        'Worked through problem identification, solution design and feasibility analysis, and contributed to the patent filing for the system.',
       ],
     },
   ],
