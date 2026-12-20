@@ -53,10 +53,10 @@ export const profile = {
       org: 'R&D Cell, K. J. Somaiya Institute of Technology',
       duration: 'Dec 2025 – Jan 2026',
       summary:
-        'Developed a predictive indoor air-quality management system (PURA AIR), from problem definition through feasibility analysis to a filed patent application (No. 202621141761).',
+        'Developed a predictive indoor air-quality management system (PURA AIR), from problem definition through feasibility analysis. Co-inventor on Indian Patent Application No. 202621141761.',
       bullets: [
         'Developed a predictive indoor air-quality system with real-time sensing, health-context modelling and adaptive actuator control.',
-        'Did problem identification, solution design and feasibility analysis; contributed to Indian Patent Application No. 202621141761.',
+        'Co-inventor on Indian Patent Application No. 202621141761; did problem identification, solution design and feasibility analysis.',
       ],
     },
   ],
